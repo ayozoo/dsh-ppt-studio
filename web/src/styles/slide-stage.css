@@ -1,0 +1,259 @@
+/* 16:9 Optical-Pure Slide Stage CSS — Aligned 1:1 with html-ppt-studio/scripts/build_deck.py */
+
+.slide-canvas-root {
+  --vw: 12.8px;
+  --vh: 7.2px;
+  width: 1280px;
+  height: 720px;
+  background: var(--paper, #fafaf8);
+  color: var(--text-primary, #111418);
+  font-family: var(--font-sans);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.slide-canvas-root .slide-card {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--slide-pad-y, 34px) var(--slide-pad-x, 44px) calc(var(--slide-pad-y, 34px) * 0.92);
+  overflow: hidden;
+  font-size: calc(16px * var(--slide-scale-font, 1));
+}
+
+.slide-canvas-root .slide-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.slide-canvas-root[data-style="magazine"] .slide-top-bar {
+  height: 4px;
+}
+.slide-canvas-root[data-style="minimal"] .slide-top-bar {
+  height: 6px;
+  background: #0a0a0a;
+}
+.slide-canvas-root[data-style="pitch-dark"] .slide-top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+}
+.slide-canvas-root[data-style="academic"] .slide-top-bar {
+  height: 3px;
+}
+
+.slide-canvas-root .slide-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  flex: 0 0 auto;
+}
+
+.slide-canvas-root[data-style="magazine"] .slide-chrome {
+  border-bottom: 1.5px solid var(--text-primary);
+}
+.slide-canvas-root[data-style="minimal"] .slide-chrome {
+  border-bottom: 2px solid #0a0a0a;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+.slide-canvas-root[data-style="academic"] .slide-chrome {
+  border-bottom: 3px double var(--line);
+}
+
+.slide-canvas-root .slide-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 0;
+}
+
+.slide-canvas-root .slide-title {
+  font-family: var(--font-display);
+  font-size: calc(34px * var(--slide-scale-font, 1));
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.slide-canvas-root[data-style="minimal"] .slide-title,
+.slide-canvas-root[data-style="minimal"] .hero-title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.slide-canvas-root[data-style="magazine"] .slide-title,
+.slide-canvas-root[data-style="magazine"] .hero-title,
+.slide-canvas-root[data-style="academic"] .slide-title,
+.slide-canvas-root[data-style="academic"] .hero-title {
+  font-family: var(--font-display);
+}
+
+.slide-canvas-root .slide-kicker {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+/* Safe grid overlay */
+.slide-safe-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.13) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Honest selection box — NO fake 8-way resize handles! */
+.stage-selectable {
+  position: relative;
+  border-radius: 6px;
+  transition: outline-color 0.12s ease, box-shadow 0.12s ease;
+  outline: 1.5px solid transparent;
+  outline-offset: 4px;
+}
+.stage-selectable.is-interactive {
+  cursor: grab;
+}
+.stage-selectable.is-interactive:hover:not(.is-selected) {
+  outline: 1.5px dashed rgba(37, 99, 235, 0.55);
+}
+.stage-selectable.is-selected {
+  outline: 2px solid #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+.stage-selectable.is-editing {
+  cursor: text;
+  outline: 2px solid #0ea5e9;
+  user-select: text;
+}
+.stage-select-tag {
+  position: absolute;
+  right: -2px;
+  top: -24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+/* Minimal style crisp borders & Bento Warm soft elevation */
+.slide-canvas-root[data-style="minimal"] .s-card {
+  border: 1.5px solid #111111;
+  border-radius: 0;
+}
+.slide-canvas-root[data-style="minimal"] .s-card.is-accent {
+  border: 2px solid var(--accent);
+}
+.slide-canvas-root[data-style="bento-warm"] .s-card {
+  box-shadow: 0 3px 12px rgba(28, 25, 23, 0.055);
+}
+
+/* Declarative Motion Presets — matching build_deck.py */
+@keyframes pptFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pptZoomIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pptSlideLeft {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pptPopKpi {
+  0% { opacity: 0; transform: scale(0.86); }
+  70% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.slide-canvas-root.is-motion-play[data-motion="fade-up"] .slide-body > * {
+  animation: pptFadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play[data-motion="zoom-in"] .slide-body > * {
+  animation: pptZoomIn 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play[data-motion="slide-left"] .slide-body > * {
+  animation: pptSlideLeft 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play[data-motion="pop-kpi"] .kpi-val-anim,
+.slide-canvas-root.is-motion-play[data-motion="pop-kpi"] .s-card {
+  animation: pptPopKpi 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play[data-motion="stagger"] .s-stagger {
+  animation: pptFadeUp 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play[data-motion="stagger"] .s-stagger:nth-child(2) {
+  animation-delay: 85ms;
+}
+.slide-canvas-root.is-motion-play[data-motion="stagger"] .s-stagger:nth-child(3) {
+  animation-delay: 170ms;
+}
+.slide-canvas-root.is-motion-play[data-motion="stagger"] .s-stagger:nth-child(4) {
+  animation-delay: 255ms;
+}
+.slide-canvas-root.is-motion-play [data-block-motion="fade-up"] {
+  animation: pptFadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play [data-block-motion="zoom-in"] {
+  animation: pptZoomIn 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play [data-block-motion="slide-left"] {
+  animation: pptSlideLeft 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.slide-canvas-root.is-motion-play [data-block-motion="pop-kpi"] {
+  animation: pptPopKpi 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Accessible focus ring across workbench (excluding native inputs inside Liquid Glass pills, which use a rounded halo on their host) */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+[data-glass-host] input,
+[data-glass-host] input:focus,
+[data-glass-host] input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+[data-glass-host]:has(input:focus),
+[data-glass-host]:has(input:focus-visible) {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.34);
+}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./styles/slide-stage.css";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --breakpoint-lg: 64.0625rem;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(191, 219, 254, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(224, 231, 255, 0.58) 0%, transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(226, 232, 240, 0.72) 0%, transparent 48%),
+    #eef2f7;
+  color: #0f172a;
+}
+
+/* Custom sleek scrollbars for workbench panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+[data-glass-host] input:focus-visible {
+  outline: none;
+}
+[data-glass-host]:has(input:focus-visible) {
+  outline: 2px solid #4f73d9;
+  outline-offset: 3px;
+}
+html:not([data-glass-mode="webgl2"]) [data-glass-host] {
+  background-color: #f5f8ff;
+  color: #102041;
+  border-color: #a6b6ce;
+  backdrop-filter: blur(12px);
+}
+html:not([data-glass-mode="webgl2"]) [data-glass-host] > canvas[aria-hidden] {
+  visibility: hidden;
+}
+html:not([data-glass-mode="webgl2"]) [data-glass-fallback] {
+  visibility: visible;
+}
+html[data-glass-mode="reduced-motion"] *,
+html[data-glass-mode="reduced-motion"] *::before,
+html[data-glass-mode="reduced-motion"] *::after {
+  animation-duration: 0s;
+  transition-duration: 0s;
+  scroll-behavior: auto;
+}
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
+html .studio-dialog-solid[data-glass-skip] {
+  color: #0f172a;
+}
+html .studio-dialog-solid[data-glass-skip]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: #fff;
+  pointer-events: none;
+}
+html .studio-dialog-solid[data-glass-skip] > canvas[aria-hidden] {
+  visibility: hidden;
+}
+.studio-dialog-body {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}

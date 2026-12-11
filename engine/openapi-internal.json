@@ -1,0 +1,7269 @@
+{
+  "components": {
+    "schemas": {
+      "AnalyzeHtmlRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "html",
+            "enum": [
+              "html",
+              "css"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "source": {
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "AnalyzeHtmlRequest",
+        "type": "object"
+      },
+      "AnalyzePptxResult": {
+        "additionalProperties": false,
+        "properties": {
+          "blueprint": {
+            "$ref": "#/components/schemas/PptxBlueprint"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "layouts": {
+            "$ref": "#/components/schemas/PptxLayouts"
+          },
+          "slotMapping": {
+            "$ref": "#/components/schemas/SlotMapping"
+          }
+        },
+        "required": [
+          "filename",
+          "blueprint",
+          "layouts",
+          "slotMapping"
+        ],
+        "title": "AnalyzePptxResult",
+        "type": "object"
+      },
+      "ApiErrorEnvelope": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ApiErrorEnvelope",
+        "type": "object"
+      },
+      "ArtifactMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledgedWarnings": {
+            "title": "Acknowledgedwarnings",
+            "type": "boolean"
+          },
+          "contentType": {
+            "enum": [
+              "text/html; charset=utf-8",
+              "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            ],
+            "title": "Contenttype",
+            "type": "string"
+          },
+          "filename": {
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "ooxmlReport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OoxmlReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "sizeBytes": {
+            "minimum": 0.0,
+            "title": "Sizebytes",
+            "type": "integer"
+          },
+          "validationSummary": {
+            "$ref": "#/components/schemas/ValidationSummary"
+          }
+        },
+        "required": [
+          "filename",
+          "contentType",
+          "sizeBytes",
+          "sha256",
+          "acknowledgedWarnings",
+          "validationSummary"
+        ],
+        "title": "ArtifactMetadata",
+        "type": "object"
+      },
+      "Ask": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "num": {
+            "title": "Num",
+            "type": "string"
+          }
+        },
+        "required": [
+          "num",
+          "label",
+          "detail"
+        ],
+        "title": "Ask",
+        "type": "object"
+      },
+      "AutofixRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "scopes": {
+            "items": {
+              "enum": [
+                "contrast",
+                "notes"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Scopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "deck",
+          "scopes"
+        ],
+        "title": "AutofixRequest",
+        "type": "object"
+      },
+      "AutofixResult": {
+        "additionalProperties": false,
+        "properties": {
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "fixedCount": {
+            "minimum": 0.0,
+            "title": "Fixedcount",
+            "type": "integer"
+          },
+          "validationSummary": {
+            "$ref": "#/components/schemas/ValidationSummary"
+          }
+        },
+        "required": [
+          "deck",
+          "fixedCount",
+          "validationSummary"
+        ],
+        "title": "AutofixResult",
+        "type": "object"
+      },
+      "AvailableLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "layout_index": {
+            "minimum": 0.0,
+            "title": "Layout Index",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "placeholders": {
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Placeholders",
+            "type": "array"
+          }
+        },
+        "required": [
+          "layout_index",
+          "name",
+          "file",
+          "placeholders"
+        ],
+        "title": "AvailableLayout",
+        "type": "object"
+      },
+      "Badge": {
+        "additionalProperties": false,
+        "properties": {
+          "primary": {
+            "title": "Primary",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Badge",
+        "type": "object"
+      },
+      "Body_analyze_pptx_internal_v1_pptx_analyze_post": {
+        "properties": {
+          "master": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "Master",
+            "type": "string"
+          }
+        },
+        "required": [
+          "master"
+        ],
+        "title": "Body_analyze_pptx_internal_v1_pptx_analyze_post",
+        "type": "object"
+      },
+      "Body_fill_pptx_internal_v1_pptx_fill_post": {
+        "properties": {
+          "master": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "Master",
+            "type": "string"
+          },
+          "options": {
+            "contentMediaType": "application/json",
+            "contentSchema": {
+              "$ref": "#/components/schemas/PptxFillRequest"
+            },
+            "title": "Options",
+            "type": "string"
+          }
+        },
+        "required": [
+          "master",
+          "options"
+        ],
+        "title": "Body_fill_pptx_internal_v1_pptx_fill_post",
+        "type": "object"
+      },
+      "BuildRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledgeWarnings": {
+            "default": false,
+            "title": "Acknowledgewarnings",
+            "type": "boolean"
+          },
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "format": {
+            "default": "html-final",
+            "enum": [
+              "html-final",
+              "html-editable"
+            ],
+            "title": "Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deck"
+        ],
+        "title": "BuildRequest",
+        "type": "object"
+      },
+      "Card": {
+        "additionalProperties": false,
+        "properties": {
+          "badge": {
+            "title": "Badge",
+            "type": "string"
+          },
+          "desc": {
+            "title": "Desc",
+            "type": "string"
+          },
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "badge",
+          "title",
+          "desc"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
+      "Cards_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Cards",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cards-grid",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "cards"
+        ],
+        "title": "Cards[SpeakerNotes]",
+        "type": "object"
+      },
+      "CharBudget": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "default": "屏幕仅保留核心结论与指标，明细下沉 speakerNotes。",
+            "title": "Policy",
+            "type": "string"
+          },
+          "targetVisibleCharsPerSlide": {
+            "default": "60-110",
+            "title": "Targetvisiblecharsperslide",
+            "type": "string"
+          }
+        },
+        "title": "CharBudget",
+        "type": "object"
+      },
+      "ChartBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "chartType": {
+            "enum": [
+              "bar",
+              "horizontal-bar",
+              "line",
+              "donut"
+            ],
+            "title": "Charttype",
+            "type": "string"
+          },
+          "engine": {
+            "default": "svg",
+            "enum": [
+              "svg",
+              "chartjs"
+            ],
+            "title": "Engine",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Labels",
+            "type": "array"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ChartSeries"
+            },
+            "minItems": 1,
+            "title": "Series",
+            "type": "array"
+          },
+          "showValues": {
+            "default": true,
+            "title": "Showvalues",
+            "type": "boolean"
+          },
+          "span": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Span",
+            "type": "integer"
+          },
+          "styleOverrides": {
+            "$ref": "#/components/schemas/StyleOverrides",
+            "title": "Styleoverrides"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "const": "chart",
+            "title": "Type",
+            "type": "string"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "chartType",
+          "labels",
+          "series"
+        ],
+        "title": "ChartBlock",
+        "type": "object"
+      },
+      "ChartSeries": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "title": "Data",
+            "type": "array"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "data"
+        ],
+        "title": "ChartSeries",
+        "type": "object"
+      },
+      "Compose_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "chart": "#/components/schemas/ChartBlock",
+                  "image": "#/components/schemas/ImageBlock",
+                  "swimlane": "#/components/schemas/SwimlaneBlock",
+                  "text": "#/components/schemas/TextBlock"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ChartBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/SwimlaneBlock"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "compose",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "blocks"
+        ],
+        "title": "Compose[SpeakerNotes]",
+        "type": "object"
+      },
+      "ContrastMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "apca_on_paper": {
+            "title": "Apca On Paper",
+            "type": "number"
+          },
+          "apca_white_on_accent": {
+            "title": "Apca White On Accent",
+            "type": "number"
+          },
+          "wcag_on_paper": {
+            "title": "Wcag On Paper",
+            "type": "number"
+          },
+          "wcag_white_on_accent": {
+            "title": "Wcag White On Accent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "wcag_on_paper",
+          "apca_on_paper",
+          "wcag_white_on_accent",
+          "apca_white_on_accent"
+        ],
+        "title": "ContrastMetrics",
+        "type": "object"
+      },
+      "ContrastSplit_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "contrast-split",
+            "title": "Layout",
+            "type": "string"
+          },
+          "leftPanel": {
+            "$ref": "#/components/schemas/LeftPanel"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "rightBlocks": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "chart": "#/components/schemas/ChartBlock",
+                  "image": "#/components/schemas/ImageBlock",
+                  "swimlane": "#/components/schemas/SwimlaneBlock",
+                  "text": "#/components/schemas/TextBlock"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ChartBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/SwimlaneBlock"
+                }
+              ]
+            },
+            "title": "Rightblocks",
+            "type": "array"
+          },
+          "rightItems": {
+            "items": {
+              "$ref": "#/components/schemas/RightItem"
+            },
+            "title": "Rightitems",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "leftPanel"
+        ],
+        "title": "ContrastSplit[SpeakerNotes]",
+        "type": "object"
+      },
+      "Cover_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "footerLeft": {
+            "title": "Footerleft",
+            "type": "string"
+          },
+          "footerRight": {
+            "title": "Footerright",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cover",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "pillars": {
+            "items": {
+              "$ref": "#/components/schemas/Pillar"
+            },
+            "maxItems": 4,
+            "title": "Pillars",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout"
+        ],
+        "title": "Cover[SpeakerNotes]",
+        "type": "object"
+      },
+      "CustomThemeTokens": {
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Accent",
+            "type": "string"
+          },
+          "accentInk": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Accentink",
+            "type": "string"
+          },
+          "fontDisplay": {
+            "enum": [
+              "sans",
+              "serif"
+            ],
+            "title": "Fontdisplay",
+            "type": "string"
+          },
+          "grey1": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Grey1",
+            "type": "string"
+          },
+          "isDark": {
+            "title": "Isdark",
+            "type": "boolean"
+          },
+          "line": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Line",
+            "type": "string"
+          },
+          "lineSubtle": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Linesubtle",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "paper": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Paper",
+            "type": "string"
+          },
+          "radiusCard": {
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Radiuscard",
+            "type": "number"
+          },
+          "textHelper": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Texthelper",
+            "type": "string"
+          },
+          "textPrimary": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Textprimary",
+            "type": "string"
+          },
+          "textSecondary": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Textsecondary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "paper",
+          "grey1",
+          "line",
+          "lineSubtle",
+          "textPrimary",
+          "textSecondary",
+          "textHelper",
+          "accent",
+          "accentInk",
+          "fontDisplay",
+          "radiusCard",
+          "isDark"
+        ],
+        "title": "CustomThemeTokens",
+        "type": "object"
+      },
+      "CycleStage": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "tip": {
+            "title": "Tip",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "title",
+          "scope"
+        ],
+        "title": "CycleStage",
+        "type": "object"
+      },
+      "Cycle_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "banner": {
+            "title": "Banner",
+            "type": "string"
+          },
+          "centerDiagram": {
+            "enum": [
+              "four-step",
+              "three-arrow"
+            ],
+            "title": "Centerdiagram",
+            "type": "string"
+          },
+          "centerHoverTips": {
+            "title": "Centerhovertips",
+            "type": "boolean"
+          },
+          "centerImage": {
+            "$ref": "#/components/schemas/RasterImage",
+            "title": "Centerimage"
+          },
+          "centerMotion": {
+            "const": "float-in",
+            "title": "Centermotion",
+            "type": "string"
+          },
+          "coreSubtitle": {
+            "title": "Coresubtitle",
+            "type": "string"
+          },
+          "coreTitle": {
+            "title": "Coretitle",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cycle-ring",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/CycleStage"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "title": "Stages",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "stages"
+        ],
+        "title": "Cycle[SpeakerNotes]",
+        "type": "object"
+      },
+      "DeckDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "charBudget": {
+            "$ref": "#/components/schemas/CharBudget",
+            "title": "Charbudget"
+          },
+          "deckTitle": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Decktitle",
+            "type": "string"
+          },
+          "globalScale": {
+            "default": 100,
+            "maximum": 115.0,
+            "minimum": 88.0,
+            "title": "Globalscale",
+            "type": "number"
+          },
+          "headerTag": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Headertag",
+            "type": "string"
+          },
+          "margin": {
+            "default": 44,
+            "maximum": 64.0,
+            "minimum": 28.0,
+            "title": "Margin",
+            "type": "number"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "presenter": {
+            "$ref": "#/components/schemas/Presenter"
+          },
+          "schemaVersion": {
+            "const": "ppt-deck.1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "slides": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "cards-grid": "#/components/schemas/Cards_SpeakerNotes_",
+                  "compose": "#/components/schemas/Compose_SpeakerNotes_",
+                  "contrast-split": "#/components/schemas/ContrastSplit_SpeakerNotes_",
+                  "cover": "#/components/schemas/Cover_SpeakerNotes_",
+                  "cycle-ring": "#/components/schemas/Cycle_SpeakerNotes_",
+                  "funnel": "#/components/schemas/Funnel_SpeakerNotes_",
+                  "kpi-stepper": "#/components/schemas/KpiStepper_SpeakerNotes_",
+                  "layered-arch": "#/components/schemas/Layered_SpeakerNotes_",
+                  "matrix-2x2": "#/components/schemas/Matrix_SpeakerNotes_",
+                  "process-flow": "#/components/schemas/Process_SpeakerNotes_",
+                  "scorecard": "#/components/schemas/Scorecard_SpeakerNotes_",
+                  "timeline-action": "#/components/schemas/Timeline_SpeakerNotes_"
+                },
+                "propertyName": "layout"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Cover_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Cards_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Process_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/KpiStepper_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Layered_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/ContrastSplit_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Cycle_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Matrix_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Funnel_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Scorecard_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Timeline_SpeakerNotes_"
+                },
+                {
+                  "$ref": "#/components/schemas/Compose_SpeakerNotes_"
+                }
+              ]
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Slides",
+            "type": "array"
+          },
+          "sourceMaster": {
+            "title": "Sourcemaster",
+            "type": "string"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/Theme"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "deckTitle",
+          "theme",
+          "slides"
+        ],
+        "title": "DeckDocument",
+        "type": "object"
+      },
+      "Diagnostic": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "ruleId": {
+            "enum": [
+              "contrast",
+              "charBudget",
+              "tableBudget",
+              "speakerNotes",
+              "structure"
+            ],
+            "title": "Ruleid",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "warning",
+              "error"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "slideId": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9._:-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slideid"
+          },
+          "slideIndex": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slideindex"
+          },
+          "source": {
+            "enum": [
+              "validate_deck.py",
+              "engine"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "targetKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetkey"
+          }
+        },
+        "required": [
+          "ruleId",
+          "severity",
+          "source",
+          "message"
+        ],
+        "title": "Diagnostic",
+        "type": "object"
+      },
+      "DraftCards": {
+        "additionalProperties": false,
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Cards",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cards-grid",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "cards"
+        ],
+        "title": "DraftCards",
+        "type": "object"
+      },
+      "DraftCompose": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "chart": "#/components/schemas/ChartBlock",
+                  "image": "#/components/schemas/ImageBlock",
+                  "swimlane": "#/components/schemas/SwimlaneBlock",
+                  "text": "#/components/schemas/TextBlock"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ChartBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/SwimlaneBlock"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "compose",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "blocks"
+        ],
+        "title": "DraftCompose",
+        "type": "object"
+      },
+      "DraftContrastSplit": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "contrast-split",
+            "title": "Layout",
+            "type": "string"
+          },
+          "leftPanel": {
+            "$ref": "#/components/schemas/LeftPanel"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "rightBlocks": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "chart": "#/components/schemas/ChartBlock",
+                  "image": "#/components/schemas/ImageBlock",
+                  "swimlane": "#/components/schemas/SwimlaneBlock",
+                  "text": "#/components/schemas/TextBlock"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ChartBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageBlock"
+                },
+                {
+                  "$ref": "#/components/schemas/SwimlaneBlock"
+                }
+              ]
+            },
+            "title": "Rightblocks",
+            "type": "array"
+          },
+          "rightItems": {
+            "items": {
+              "$ref": "#/components/schemas/RightItem"
+            },
+            "title": "Rightitems",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "leftPanel"
+        ],
+        "title": "DraftContrastSplit",
+        "type": "object"
+      },
+      "DraftCover": {
+        "additionalProperties": false,
+        "properties": {
+          "footerLeft": {
+            "title": "Footerleft",
+            "type": "string"
+          },
+          "footerRight": {
+            "title": "Footerright",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cover",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "pillars": {
+            "items": {
+              "$ref": "#/components/schemas/Pillar"
+            },
+            "maxItems": 4,
+            "title": "Pillars",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout"
+        ],
+        "title": "DraftCover",
+        "type": "object"
+      },
+      "DraftCycle": {
+        "additionalProperties": false,
+        "properties": {
+          "banner": {
+            "title": "Banner",
+            "type": "string"
+          },
+          "centerDiagram": {
+            "enum": [
+              "four-step",
+              "three-arrow"
+            ],
+            "title": "Centerdiagram",
+            "type": "string"
+          },
+          "centerHoverTips": {
+            "title": "Centerhovertips",
+            "type": "boolean"
+          },
+          "centerImage": {
+            "$ref": "#/components/schemas/RasterImage",
+            "title": "Centerimage"
+          },
+          "centerMotion": {
+            "const": "float-in",
+            "title": "Centermotion",
+            "type": "string"
+          },
+          "coreSubtitle": {
+            "title": "Coresubtitle",
+            "type": "string"
+          },
+          "coreTitle": {
+            "title": "Coretitle",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "cycle-ring",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/CycleStage"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "title": "Stages",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "stages"
+        ],
+        "title": "DraftCycle",
+        "type": "object"
+      },
+      "DraftDeckDocument": {
+        "additionalProperties": false,
+        "description": "Retains all shape and safety checks while admitting two diagnostic quality gaps.",
+        "properties": {
+          "charBudget": {
+            "$ref": "#/components/schemas/CharBudget",
+            "title": "Charbudget"
+          },
+          "deckTitle": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Decktitle",
+            "type": "string"
+          },
+          "globalScale": {
+            "default": 100,
+            "maximum": 115.0,
+            "minimum": 88.0,
+            "title": "Globalscale",
+            "type": "number"
+          },
+          "headerTag": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Headertag",
+            "type": "string"
+          },
+          "margin": {
+            "default": 44,
+            "maximum": 64.0,
+            "minimum": 28.0,
+            "title": "Margin",
+            "type": "number"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "presenter": {
+            "$ref": "#/components/schemas/Presenter"
+          },
+          "schemaVersion": {
+            "const": "ppt-deck.1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "slides": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "cards-grid": "#/components/schemas/DraftCards",
+                  "compose": "#/components/schemas/DraftCompose",
+                  "contrast-split": "#/components/schemas/DraftContrastSplit",
+                  "cover": "#/components/schemas/DraftCover",
+                  "cycle-ring": "#/components/schemas/DraftCycle",
+                  "funnel": "#/components/schemas/DraftFunnel",
+                  "kpi-stepper": "#/components/schemas/DraftKpiStepper",
+                  "layered-arch": "#/components/schemas/DraftLayered",
+                  "matrix-2x2": "#/components/schemas/DraftMatrix",
+                  "process-flow": "#/components/schemas/DraftProcess",
+                  "scorecard": "#/components/schemas/DraftScorecard",
+                  "timeline-action": "#/components/schemas/DraftTimeline"
+                },
+                "propertyName": "layout"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DraftCover"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftCards"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftProcess"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftKpiStepper"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftLayered"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftContrastSplit"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftCycle"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftMatrix"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftFunnel"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftScorecard"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftTimeline"
+                },
+                {
+                  "$ref": "#/components/schemas/DraftCompose"
+                }
+              ]
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Slides",
+            "type": "array"
+          },
+          "sourceMaster": {
+            "title": "Sourcemaster",
+            "type": "string"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/Theme"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "deckTitle",
+          "theme",
+          "slides"
+        ],
+        "title": "DraftDeckDocument",
+        "type": "object"
+      },
+      "DraftFunnel": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "insights": {
+            "items": {
+              "$ref": "#/components/schemas/Insight"
+            },
+            "title": "Insights",
+            "type": "array"
+          },
+          "insightsTitle": {
+            "title": "Insightstitle",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "funnel",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/FunnelStage"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "Stages",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "stages"
+        ],
+        "title": "DraftFunnel",
+        "type": "object"
+      },
+      "DraftKpiStepper": {
+        "additionalProperties": false,
+        "properties": {
+          "boundaryNote": {
+            "title": "Boundarynote",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/KPI"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Kpis",
+            "type": "array"
+          },
+          "layout": {
+            "const": "kpi-stepper",
+            "title": "Layout",
+            "type": "string"
+          },
+          "leftTitle": {
+            "title": "Lefttitle",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "rightTitle": {
+            "title": "Righttitle",
+            "type": "string"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "stepper": {
+            "items": {
+              "$ref": "#/components/schemas/Stepper"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Stepper",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "kpis",
+          "stepper"
+        ],
+        "title": "DraftKpiStepper",
+        "type": "object"
+      },
+      "DraftLayered": {
+        "additionalProperties": false,
+        "properties": {
+          "flowBar": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flowbar",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/Layer"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Layers",
+            "type": "array"
+          },
+          "layout": {
+            "const": "layered-arch",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "layers"
+        ],
+        "title": "DraftLayered",
+        "type": "object"
+      },
+      "DraftMatrix": {
+        "additionalProperties": false,
+        "properties": {
+          "hoverTips": {
+            "title": "Hovertips",
+            "type": "boolean"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "matrix-2x2",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "quadrants": {
+            "items": {
+              "$ref": "#/components/schemas/Quadrant"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Quadrants",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "takeaway": {
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "xAxis": {
+            "title": "Xaxis",
+            "type": "string"
+          },
+          "yAxis": {
+            "title": "Yaxis",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "quadrants"
+        ],
+        "title": "DraftMatrix",
+        "type": "object"
+      },
+      "DraftProcess": {
+        "additionalProperties": false,
+        "properties": {
+          "badges": {
+            "items": {
+              "$ref": "#/components/schemas/Badge"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "hoverTips": {
+            "title": "Hovertips",
+            "type": "boolean"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "process-flow",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "Steps",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "steps"
+        ],
+        "title": "DraftProcess",
+        "type": "object"
+      },
+      "DraftScorecard": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "scorecard",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Options",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/Row"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "options",
+          "rows"
+        ],
+        "title": "DraftScorecard",
+        "type": "object"
+      },
+      "DraftSpeakerNotes": {
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "default": "",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "talk": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Talk",
+            "type": "array"
+          },
+          "transition": {
+            "default": "",
+            "title": "Transition",
+            "type": "string"
+          }
+        },
+        "title": "DraftSpeakerNotes",
+        "type": "object"
+      },
+      "DraftTimeline": {
+        "additionalProperties": false,
+        "properties": {
+          "askTitle": {
+            "title": "Asktitle",
+            "type": "string"
+          },
+          "asks": {
+            "items": {
+              "$ref": "#/components/schemas/Ask"
+            },
+            "title": "Asks",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "timeline-action",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/Phase"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Phases",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/DraftSpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layout",
+          "phases"
+        ],
+        "title": "DraftTimeline",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "UNAUTHORIZED",
+              "DECK_NOT_FOUND",
+              "INVALID_PAYLOAD",
+              "FILE_TOO_LARGE",
+              "UNSUPPORTED_FILE_TYPE",
+              "INVALID_ARCHIVE_ZIPBOMB",
+              "STUDIO_SCRIPT_FAILED",
+              "VALIDATION_GATE_BLOCKED",
+              "PPTX_MASTER_UNBOUND",
+              "ENGINE_SIDECAR_UNAVAILABLE",
+              "INTERNAL_ERROR"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "message": {
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "requestId": {
+            "minLength": 1,
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable",
+          "requestId"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "FunnelStage": {
+        "additionalProperties": false,
+        "properties": {
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "pct": {
+            "maximum": 100.0,
+            "minimum": 10.0,
+            "title": "Pct",
+            "type": "number"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "rate",
+          "pct"
+        ],
+        "title": "FunnelStage",
+        "type": "object"
+      },
+      "Funnel_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "insights": {
+            "items": {
+              "$ref": "#/components/schemas/Insight"
+            },
+            "title": "Insights",
+            "type": "array"
+          },
+          "insightsTitle": {
+            "title": "Insightstitle",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "funnel",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/FunnelStage"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "Stages",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "stages"
+        ],
+        "title": "Funnel[SpeakerNotes]",
+        "type": "object"
+      },
+      "Gallery": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "externalMitEcosystems": {
+            "items": {
+              "$ref": "#/components/schemas/GalleryLink"
+            },
+            "title": "Externalmitecosystems",
+            "type": "array"
+          },
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "starterTemplates": {
+            "items": {
+              "$ref": "#/components/schemas/GalleryTemplate"
+            },
+            "title": "Startertemplates",
+            "type": "array"
+          },
+          "styles": {
+            "items": {
+              "$ref": "#/components/schemas/GalleryTheme"
+            },
+            "title": "Styles",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "license",
+          "description",
+          "styles",
+          "starterTemplates",
+          "externalMitEcosystems"
+        ],
+        "title": "Gallery",
+        "type": "object"
+      },
+      "GalleryLink": {
+        "additionalProperties": false,
+        "properties": {
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "usage": {
+            "title": "Usage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "license",
+          "url",
+          "usage"
+        ],
+        "title": "GalleryLink",
+        "type": "object"
+      },
+      "GalleryTemplate": {
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Accent",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "highlights": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Highlights",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[a-zA-Z0-9_-]{8,64}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "style": {
+            "enum": [
+              "swiss",
+              "magazine",
+              "minimal",
+              "pitch-dark",
+              "academic",
+              "bento-warm"
+            ],
+            "title": "Style",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "domain",
+          "style",
+          "accent",
+          "path",
+          "highlights"
+        ],
+        "title": "GalleryTemplate",
+        "type": "object"
+      },
+      "GalleryTheme": {
+        "additionalProperties": false,
+        "properties": {
+          "bestFor": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bestfor",
+            "type": "array"
+          },
+          "defaultAccent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Defaultaccent",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "swiss",
+              "magazine",
+              "minimal",
+              "pitch-dark",
+              "academic",
+              "bento-warm"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "paper": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Paper",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "defaultAccent",
+          "paper",
+          "bestFor",
+          "description"
+        ],
+        "title": "GalleryTheme",
+        "type": "object"
+      },
+      "Health": {
+        "additionalProperties": false,
+        "properties": {
+          "pdfEngine": {
+            "default": "client-print",
+            "enum": [
+              "client-print",
+              "chromium"
+            ],
+            "title": "Pdfengine",
+            "type": "string"
+          },
+          "protocol": {
+            "const": "dsh-ppt-engine.1",
+            "default": "dsh-ppt-engine.1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "Health",
+        "type": "object"
+      },
+      "HtmlAnalysis": {
+        "additionalProperties": false,
+        "properties": {
+          "slide_count": {
+            "minimum": 0.0,
+            "title": "Slide Count",
+            "type": "integer"
+          },
+          "slides": {
+            "items": {
+              "$ref": "#/components/schemas/HtmlSlide"
+            },
+            "title": "Slides",
+            "type": "array"
+          },
+          "sourceFile": {
+            "title": "Sourcefile",
+            "type": "string"
+          },
+          "sourceType": {
+            "const": "html",
+            "title": "Sourcetype",
+            "type": "string"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/HtmlTheme"
+          }
+        },
+        "required": [
+          "sourceType",
+          "sourceFile",
+          "theme",
+          "slide_count",
+          "slides"
+        ],
+        "title": "HtmlAnalysis",
+        "type": "object"
+      },
+      "HtmlSlide": {
+        "additionalProperties": false,
+        "properties": {
+          "has_svg": {
+            "title": "Has Svg",
+            "type": "boolean"
+          },
+          "has_table": {
+            "title": "Has Table",
+            "type": "boolean"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "recommended_layout": {
+            "enum": [
+              "cover",
+              "cards-grid",
+              "process-flow",
+              "kpi-stepper",
+              "layered-arch",
+              "contrast-split",
+              "cycle-ring",
+              "matrix-2x2",
+              "funnel",
+              "scorecard",
+              "timeline-action",
+              "compose"
+            ],
+            "title": "Recommended Layout",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "visible_chars": {
+            "minimum": 0.0,
+            "title": "Visible Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "title",
+          "visible_chars",
+          "has_table",
+          "has_svg",
+          "recommended_layout"
+        ],
+        "title": "HtmlSlide",
+        "type": "object"
+      },
+      "HtmlTheme": {
+        "additionalProperties": false,
+        "properties": {
+          "accent_contrast_ok": {
+            "title": "Accent Contrast Ok",
+            "type": "boolean"
+          },
+          "contrast_metrics": {
+            "$ref": "#/components/schemas/ContrastMetrics"
+          },
+          "detected_accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Detected Accent",
+            "type": "string"
+          },
+          "detected_font": {
+            "title": "Detected Font",
+            "type": "string"
+          },
+          "detected_paper": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Detected Paper",
+            "type": "string"
+          },
+          "recommended_accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Recommended Accent",
+            "type": "string"
+          },
+          "recommended_accent_safe": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Recommended Accent Safe",
+            "type": "string"
+          },
+          "recommended_style": {
+            "enum": [
+              "swiss",
+              "magazine",
+              "minimal",
+              "pitch-dark",
+              "academic",
+              "bento-warm"
+            ],
+            "title": "Recommended Style",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detected_accent",
+          "detected_paper",
+          "detected_font",
+          "recommended_style",
+          "recommended_accent",
+          "accent_contrast_ok",
+          "recommended_accent_safe",
+          "contrast_metrics"
+        ],
+        "title": "HtmlTheme",
+        "type": "object"
+      },
+      "ImageBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "alt": {
+            "title": "Alt",
+            "type": "string"
+          },
+          "caption": {
+            "title": "Caption",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "span": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Span",
+            "type": "integer"
+          },
+          "src": {
+            "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$",
+            "title": "Src",
+            "type": "string"
+          },
+          "styleOverrides": {
+            "$ref": "#/components/schemas/StyleOverrides",
+            "title": "Styleoverrides"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "const": "image",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "src",
+          "alt",
+          "id",
+          "title",
+          "type"
+        ],
+        "title": "ImageBlock",
+        "type": "object"
+      },
+      "Insight": {
+        "additionalProperties": false,
+        "properties": {
+          "desc": {
+            "title": "Desc",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "desc"
+        ],
+        "title": "Insight",
+        "type": "object"
+      },
+      "KPI": {
+        "additionalProperties": false,
+        "properties": {
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "KPI",
+        "type": "object"
+      },
+      "KpiStepper_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "boundaryNote": {
+            "title": "Boundarynote",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/KPI"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Kpis",
+            "type": "array"
+          },
+          "layout": {
+            "const": "kpi-stepper",
+            "title": "Layout",
+            "type": "string"
+          },
+          "leftTitle": {
+            "title": "Lefttitle",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "rightTitle": {
+            "title": "Righttitle",
+            "type": "string"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "stepper": {
+            "items": {
+              "$ref": "#/components/schemas/Stepper"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Stepper",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "kpis",
+          "stepper"
+        ],
+        "title": "KpiStepper[SpeakerNotes]",
+        "type": "object"
+      },
+      "Layer": {
+        "additionalProperties": false,
+        "properties": {
+          "badge": {
+            "title": "Badge",
+            "type": "string"
+          },
+          "desc": {
+            "title": "Desc",
+            "type": "string"
+          },
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "badge",
+          "title",
+          "desc",
+          "tags"
+        ],
+        "title": "Layer",
+        "type": "object"
+      },
+      "Layered_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "flowBar": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flowbar",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/Layer"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Layers",
+            "type": "array"
+          },
+          "layout": {
+            "const": "layered-arch",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "layers"
+        ],
+        "title": "Layered[SpeakerNotes]",
+        "type": "object"
+      },
+      "LayoutInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "layout_index": {
+            "minimum": 0.0,
+            "title": "Layout Index",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "placeholders": {
+            "items": {
+              "$ref": "#/components/schemas/PositionedSlot"
+            },
+            "title": "Placeholders",
+            "type": "array"
+          }
+        },
+        "required": [
+          "layout_index",
+          "name",
+          "file",
+          "placeholders"
+        ],
+        "title": "LayoutInfo",
+        "type": "object"
+      },
+      "LeftPanel": {
+        "additionalProperties": false,
+        "properties": {
+          "colA": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cola",
+            "type": "array"
+          },
+          "colALabel": {
+            "title": "Colalabel",
+            "type": "string"
+          },
+          "colB": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Colb",
+            "type": "array"
+          },
+          "colBLabel": {
+            "title": "Colblabel",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "colALabel",
+          "colBLabel",
+          "colA",
+          "colB"
+        ],
+        "title": "LeftPanel",
+        "type": "object"
+      },
+      "MarkdownRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "anyOf": [
+              {
+                "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent"
+          },
+          "markdown": {
+            "minLength": 1,
+            "title": "Markdown",
+            "type": "string"
+          },
+          "sinkLongTextToNotes": {
+            "default": true,
+            "title": "Sinklongtexttonotes",
+            "type": "boolean"
+          },
+          "splitBy": {
+            "default": "h2",
+            "enum": [
+              "h2",
+              "hr"
+            ],
+            "title": "Splitby",
+            "type": "string"
+          },
+          "style": {
+            "default": "swiss",
+            "enum": [
+              "swiss",
+              "magazine",
+              "minimal",
+              "pitch-dark",
+              "academic",
+              "bento-warm"
+            ],
+            "title": "Style",
+            "type": "string"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "title": "MarkdownRequest",
+        "type": "object"
+      },
+      "MarkdownResult": {
+        "additionalProperties": false,
+        "properties": {
+          "deck": {
+            "$ref": "#/components/schemas/DeckDocument"
+          },
+          "outlineMarkdown": {
+            "title": "Outlinemarkdown",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deck",
+          "outlineMarkdown"
+        ],
+        "title": "MarkdownResult",
+        "type": "object"
+      },
+      "Matrix_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "hoverTips": {
+            "title": "Hovertips",
+            "type": "boolean"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "matrix-2x2",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "quadrants": {
+            "items": {
+              "$ref": "#/components/schemas/Quadrant"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Quadrants",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "takeaway": {
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "xAxis": {
+            "title": "Xaxis",
+            "type": "string"
+          },
+          "yAxis": {
+            "title": "Yaxis",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "quadrants"
+        ],
+        "title": "Matrix[SpeakerNotes]",
+        "type": "object"
+      },
+      "MotionConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "durationMs": {
+            "maximum": 2000.0,
+            "minimum": 120.0,
+            "title": "Durationms",
+            "type": "integer"
+          },
+          "engine": {
+            "default": "css",
+            "enum": [
+              "css",
+              "animejs"
+            ],
+            "title": "Engine",
+            "type": "string"
+          },
+          "preset": {
+            "enum": [
+              "none",
+              "fade-up",
+              "stagger",
+              "zoom-in",
+              "slide-left",
+              "pop-kpi"
+            ],
+            "title": "Preset",
+            "type": "string"
+          },
+          "staggerMs": {
+            "maximum": 400.0,
+            "minimum": 0.0,
+            "title": "Staggerms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preset"
+        ],
+        "title": "MotionConfig",
+        "type": "object"
+      },
+      "OoxmlReport": {
+        "additionalProperties": false,
+        "properties": {
+          "engine": {
+            "const": "ooxml",
+            "default": "ooxml",
+            "title": "Engine",
+            "type": "string"
+          },
+          "notesSlideCount": {
+            "minimum": 0.0,
+            "title": "Notesslidecount",
+            "type": "integer"
+          },
+          "slideCount": {
+            "minimum": 0.0,
+            "title": "Slidecount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slideCount",
+          "notesSlideCount"
+        ],
+        "title": "OoxmlReport",
+        "type": "object"
+      },
+      "Option": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "recommended": {
+            "title": "Recommended",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Option",
+        "type": "object"
+      },
+      "PatchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/PatchSpec"
+          },
+          "slideId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Slideid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deck",
+          "slideId",
+          "patch"
+        ],
+        "title": "PatchRequest",
+        "type": "object"
+      },
+      "PatchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "afterSlide": {
+            "discriminator": {
+              "mapping": {
+                "cards-grid": "#/components/schemas/DraftCards",
+                "compose": "#/components/schemas/DraftCompose",
+                "contrast-split": "#/components/schemas/DraftContrastSplit",
+                "cover": "#/components/schemas/DraftCover",
+                "cycle-ring": "#/components/schemas/DraftCycle",
+                "funnel": "#/components/schemas/DraftFunnel",
+                "kpi-stepper": "#/components/schemas/DraftKpiStepper",
+                "layered-arch": "#/components/schemas/DraftLayered",
+                "matrix-2x2": "#/components/schemas/DraftMatrix",
+                "process-flow": "#/components/schemas/DraftProcess",
+                "scorecard": "#/components/schemas/DraftScorecard",
+                "timeline-action": "#/components/schemas/DraftTimeline"
+              },
+              "propertyName": "layout"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DraftCover"
+              },
+              {
+                "$ref": "#/components/schemas/DraftCards"
+              },
+              {
+                "$ref": "#/components/schemas/DraftProcess"
+              },
+              {
+                "$ref": "#/components/schemas/DraftKpiStepper"
+              },
+              {
+                "$ref": "#/components/schemas/DraftLayered"
+              },
+              {
+                "$ref": "#/components/schemas/DraftContrastSplit"
+              },
+              {
+                "$ref": "#/components/schemas/DraftCycle"
+              },
+              {
+                "$ref": "#/components/schemas/DraftMatrix"
+              },
+              {
+                "$ref": "#/components/schemas/DraftFunnel"
+              },
+              {
+                "$ref": "#/components/schemas/DraftScorecard"
+              },
+              {
+                "$ref": "#/components/schemas/DraftTimeline"
+              },
+              {
+                "$ref": "#/components/schemas/DraftCompose"
+              }
+            ],
+            "title": "Afterslide"
+          },
+          "validationSummary": {
+            "$ref": "#/components/schemas/ValidationSummary"
+          },
+          "wcagReport": {
+            "title": "Wcagreport",
+            "type": "string"
+          }
+        },
+        "required": [
+          "afterSlide",
+          "validationSummary",
+          "wcagReport"
+        ],
+        "title": "PatchResult",
+        "type": "object"
+      },
+      "PatchSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "addBlock": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "chart": "#/components/schemas/ChartBlock",
+                    "image": "#/components/schemas/ImageBlock",
+                    "swimlane": "#/components/schemas/SwimlaneBlock",
+                    "text": "#/components/schemas/TextBlock"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TextBlock"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ChartBlock"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ImageBlock"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SwimlaneBlock"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Addblock"
+          },
+          "blockId": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9._:-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blockid"
+          },
+          "blockList": {
+            "default": "blocks",
+            "enum": [
+              "blocks",
+              "rightBlocks"
+            ],
+            "title": "Blocklist",
+            "type": "string"
+          },
+          "clearStyle": {
+            "default": false,
+            "title": "Clearstyle",
+            "type": "boolean"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "enum": [
+                  "title",
+                  "subtitle",
+                  "kicker",
+                  "body"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "removeBlock": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9._:-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removeblock"
+          },
+          "setKicker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setkicker"
+          },
+          "setMotion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setmotion"
+          },
+          "setStyle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StyleOverrides"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "setSubtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setsubtitle"
+          },
+          "setTitle": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settitle"
+          }
+        },
+        "title": "PatchSpec",
+        "type": "object"
+      },
+      "Phase": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "title": "Current",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "num": {
+            "title": "Num",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "num",
+          "name",
+          "tags"
+        ],
+        "title": "Phase",
+        "type": "object"
+      },
+      "Pillar": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label"
+        ],
+        "title": "Pillar",
+        "type": "object"
+      },
+      "PositionedSlot": {
+        "additionalProperties": false,
+        "properties": {
+          "height_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height In"
+          },
+          "idx": {
+            "minimum": 0.0,
+            "title": "Idx",
+            "type": "integer"
+          },
+          "left_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left In"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "top_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top In"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "width_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width In"
+          }
+        },
+        "required": [
+          "idx",
+          "type",
+          "name",
+          "left_in",
+          "top_in",
+          "width_in",
+          "height_in"
+        ],
+        "title": "PositionedSlot",
+        "type": "object"
+      },
+      "PptxBlueprint": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_visible_chars": {
+            "minimum": 0.0,
+            "title": "Avg Visible Chars",
+            "type": "integer"
+          },
+          "schemaVersion": {
+            "const": "reference-blueprint.1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "slide_count": {
+            "minimum": 0.0,
+            "title": "Slide Count",
+            "type": "integer"
+          },
+          "slide_size": {
+            "$ref": "#/components/schemas/ReferenceSize"
+          },
+          "slides": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceSlide"
+            },
+            "title": "Slides",
+            "type": "array"
+          },
+          "source_pptx": {
+            "title": "Source Pptx",
+            "type": "string"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/ReferenceTheme"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "source_pptx",
+          "slide_size",
+          "slide_count",
+          "avg_visible_chars",
+          "theme",
+          "slides"
+        ],
+        "title": "PptxBlueprint",
+        "type": "object"
+      },
+      "PptxFillRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledgeWarnings": {
+            "default": false,
+            "title": "Acknowledgewarnings",
+            "type": "boolean"
+          },
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "slotMapping": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SlotMapping"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "deck"
+        ],
+        "title": "PptxFillRequest",
+        "type": "object"
+      },
+      "PptxLayouts": {
+        "additionalProperties": false,
+        "properties": {
+          "layout_count": {
+            "minimum": 0.0,
+            "title": "Layout Count",
+            "type": "integer"
+          },
+          "layouts": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutInfo"
+            },
+            "title": "Layouts",
+            "type": "array"
+          },
+          "slide_size": {
+            "$ref": "#/components/schemas/SlideSize"
+          },
+          "template": {
+            "title": "Template",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template",
+          "slide_size",
+          "layout_count",
+          "layouts"
+        ],
+        "title": "PptxLayouts",
+        "type": "object"
+      },
+      "Presenter": {
+        "additionalProperties": false,
+        "properties": {
+          "countdownMinutes": {
+            "default": 15,
+            "maximum": 180.0,
+            "minimum": 1.0,
+            "title": "Countdownminutes",
+            "type": "integer"
+          },
+          "rehearsal": {
+            "default": false,
+            "title": "Rehearsal",
+            "type": "boolean"
+          },
+          "showNextSlide": {
+            "default": true,
+            "title": "Shownextslide",
+            "type": "boolean"
+          },
+          "timerMode": {
+            "default": "off",
+            "enum": [
+              "off",
+              "stopwatch",
+              "countdown"
+            ],
+            "title": "Timermode",
+            "type": "string"
+          }
+        },
+        "title": "Presenter",
+        "type": "object"
+      },
+      "Process_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "badges": {
+            "items": {
+              "$ref": "#/components/schemas/Badge"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "hoverTips": {
+            "title": "Hovertips",
+            "type": "boolean"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "process-flow",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "Steps",
+            "type": "array"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "steps"
+        ],
+        "title": "Process[SpeakerNotes]",
+        "type": "object"
+      },
+      "Quadrant": {
+        "additionalProperties": false,
+        "properties": {
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "tag": {
+            "title": "Tag",
+            "type": "string"
+          },
+          "tip": {
+            "title": "Tip",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag",
+          "title",
+          "items"
+        ],
+        "title": "Quadrant",
+        "type": "object"
+      },
+      "RasterImage": {
+        "additionalProperties": false,
+        "properties": {
+          "alt": {
+            "title": "Alt",
+            "type": "string"
+          },
+          "src": {
+            "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$",
+            "title": "Src",
+            "type": "string"
+          }
+        },
+        "required": [
+          "src",
+          "alt"
+        ],
+        "title": "RasterImage",
+        "type": "object"
+      },
+      "ReferenceFonts": {
+        "additionalProperties": false,
+        "properties": {
+          "major_ea": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Major Ea"
+          },
+          "major_latin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Major Latin"
+          },
+          "minor_ea": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minor Ea"
+          },
+          "minor_latin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minor Latin"
+          }
+        },
+        "title": "ReferenceFonts",
+        "type": "object"
+      },
+      "ReferenceSize": {
+        "additionalProperties": false,
+        "properties": {
+          "aspect_ratio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aspect Ratio"
+          },
+          "height_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height In"
+          },
+          "width_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width In"
+          }
+        },
+        "title": "ReferenceSize",
+        "type": "object"
+      },
+      "ReferenceSlide": {
+        "additionalProperties": false,
+        "properties": {
+          "bullet_count": {
+            "minimum": 0.0,
+            "title": "Bullet Count",
+            "type": "integer"
+          },
+          "charts": {
+            "minimum": 0.0,
+            "title": "Charts",
+            "type": "integer"
+          },
+          "has_speaker_notes": {
+            "title": "Has Speaker Notes",
+            "type": "boolean"
+          },
+          "images": {
+            "minimum": 0.0,
+            "title": "Images",
+            "type": "integer"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "recommended_layout": {
+            "enum": [
+              "cover",
+              "cards-grid",
+              "process-flow",
+              "kpi-stepper",
+              "layered-arch",
+              "contrast-split",
+              "cycle-ring",
+              "matrix-2x2",
+              "funnel",
+              "scorecard",
+              "timeline-action",
+              "compose"
+            ],
+            "title": "Recommended Layout",
+            "type": "string"
+          },
+          "sample_points": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sample Points",
+            "type": "array"
+          },
+          "source_layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Layout"
+          },
+          "speaker_notes_chars": {
+            "minimum": 0.0,
+            "title": "Speaker Notes Chars",
+            "type": "integer"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceTable"
+            },
+            "title": "Tables",
+            "type": "array"
+          },
+          "text_boxes": {
+            "minimum": 0.0,
+            "title": "Text Boxes",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "visible_chars": {
+            "minimum": 0.0,
+            "title": "Visible Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "title",
+          "visible_chars",
+          "text_boxes",
+          "bullet_count",
+          "tables",
+          "images",
+          "charts",
+          "has_speaker_notes",
+          "speaker_notes_chars",
+          "recommended_layout",
+          "sample_points"
+        ],
+        "title": "ReferenceSlide",
+        "type": "object"
+      },
+      "ReferenceTable": {
+        "additionalProperties": false,
+        "properties": {
+          "cols": {
+            "minimum": 0.0,
+            "title": "Cols",
+            "type": "integer"
+          },
+          "rows": {
+            "minimum": 0.0,
+            "title": "Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rows",
+          "cols"
+        ],
+        "title": "ReferenceTable",
+        "type": "object"
+      },
+      "ReferenceTheme": {
+        "additionalProperties": false,
+        "properties": {
+          "accent_apca_on_paper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Apca On Paper"
+          },
+          "accent_contrast_ok": {
+            "title": "Accent Contrast Ok",
+            "type": "boolean"
+          },
+          "accent_wcag_on_paper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Wcag On Paper"
+          },
+          "colors": {
+            "additionalProperties": {
+              "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "type": "string"
+            },
+            "title": "Colors",
+            "type": "object"
+          },
+          "fonts": {
+            "$ref": "#/components/schemas/ReferenceFonts"
+          },
+          "recommended_accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Recommended Accent",
+            "type": "string"
+          },
+          "recommended_accent_safe": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Recommended Accent Safe",
+            "type": "string"
+          },
+          "recommended_style": {
+            "enum": [
+              "swiss",
+              "magazine",
+              "minimal",
+              "pitch-dark",
+              "academic",
+              "bento-warm"
+            ],
+            "title": "Recommended Style",
+            "type": "string"
+          }
+        },
+        "required": [
+          "colors",
+          "fonts",
+          "recommended_style",
+          "recommended_accent",
+          "recommended_accent_safe",
+          "accent_contrast_ok"
+        ],
+        "title": "ReferenceTheme",
+        "type": "object"
+      },
+      "RightItem": {
+        "additionalProperties": false,
+        "properties": {
+          "desc": {
+            "title": "Desc",
+            "type": "string"
+          },
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rank",
+          "title",
+          "desc"
+        ],
+        "title": "RightItem",
+        "type": "object"
+      },
+      "Row": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "metric",
+          "values"
+        ],
+        "title": "Row",
+        "type": "object"
+      },
+      "Scorecard_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "scorecard",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Options",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/Row"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "options",
+          "rows"
+        ],
+        "title": "Scorecard[SpeakerNotes]",
+        "type": "object"
+      },
+      "SlideSize": {
+        "additionalProperties": false,
+        "properties": {
+          "height_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height In"
+          },
+          "width_in": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width In"
+          }
+        },
+        "title": "SlideSize",
+        "type": "object"
+      },
+      "Slot": {
+        "additionalProperties": false,
+        "properties": {
+          "idx": {
+            "minimum": 0.0,
+            "title": "Idx",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx",
+          "type",
+          "name"
+        ],
+        "title": "Slot",
+        "type": "object"
+      },
+      "SlotLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "body_idx": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Idx"
+          },
+          "layout_index": {
+            "minimum": 0.0,
+            "title": "Layout Index",
+            "type": "integer"
+          },
+          "left_body_idx": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left Body Idx"
+          },
+          "right_body_idx": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right Body Idx"
+          },
+          "subtitle_idx": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle Idx"
+          },
+          "title_idx": {
+            "minimum": 0.0,
+            "title": "Title Idx",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "layout_index",
+          "title_idx"
+        ],
+        "title": "SlotLayout",
+        "type": "object"
+      },
+      "SlotMapping": {
+        "additionalProperties": false,
+        "properties": {
+          "available_layouts": {
+            "items": {
+              "$ref": "#/components/schemas/AvailableLayout"
+            },
+            "title": "Available Layouts",
+            "type": "array"
+          },
+          "by_layout": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SlotLayout"
+            },
+            "propertyNames": {
+              "enum": [
+                "cover",
+                "cards-grid",
+                "process-flow",
+                "kpi-stepper",
+                "layered-arch",
+                "contrast-split",
+                "cycle-ring",
+                "matrix-2x2",
+                "funnel",
+                "scorecard",
+                "timeline-action",
+                "compose"
+              ]
+            },
+            "title": "By Layout",
+            "type": "object"
+          },
+          "default_layout": {
+            "$ref": "#/components/schemas/SlotLayout"
+          },
+          "slide_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SlideSize"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "template": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template"
+          }
+        },
+        "required": [
+          "default_layout",
+          "by_layout"
+        ],
+        "title": "SlotMapping",
+        "type": "object"
+      },
+      "SpeakerNotes": {
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "minLength": 1,
+            "title": "Purpose",
+            "type": "string"
+          },
+          "talk": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Talk",
+            "type": "array"
+          },
+          "transition": {
+            "default": "",
+            "title": "Transition",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purpose",
+          "talk"
+        ],
+        "title": "SpeakerNotes",
+        "type": "object"
+      },
+      "Step": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "desc": {
+            "title": "Desc",
+            "type": "string"
+          },
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "tip": {
+            "title": "Tip",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "desc"
+        ],
+        "title": "Step",
+        "type": "object"
+      },
+      "Stepper": {
+        "additionalProperties": false,
+        "properties": {
+          "highlight": {
+            "title": "Highlight",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "step": {
+            "title": "Step",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "title",
+          "status"
+        ],
+        "title": "Stepper",
+        "type": "object"
+      },
+      "StyleOverrides": {
+        "additionalProperties": false,
+        "properties": {
+          "align": {
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ],
+            "title": "Align",
+            "type": "string"
+          },
+          "bold": {
+            "title": "Bold",
+            "type": "boolean"
+          },
+          "color": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Color",
+            "type": "string"
+          },
+          "fontFamily": {
+            "enum": [
+              "sans",
+              "serif",
+              "mono"
+            ],
+            "title": "Fontfamily",
+            "type": "string"
+          },
+          "fontSize": {
+            "maximum": 96.0,
+            "minimum": 10.0,
+            "title": "Fontsize",
+            "type": "number"
+          },
+          "italic": {
+            "title": "Italic",
+            "type": "boolean"
+          },
+          "letterSpacing": {
+            "maximum": 20.0,
+            "minimum": -4.0,
+            "title": "Letterspacing",
+            "type": "number"
+          },
+          "lineHeight": {
+            "maximum": 2.5,
+            "minimum": 1.0,
+            "title": "Lineheight",
+            "type": "number"
+          },
+          "offsetX": {
+            "maximum": 480.0,
+            "minimum": -480.0,
+            "title": "Offsetx",
+            "type": "number"
+          },
+          "offsetY": {
+            "maximum": 480.0,
+            "minimum": -480.0,
+            "title": "Offsety",
+            "type": "number"
+          },
+          "padding": {
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Padding",
+            "type": "number"
+          },
+          "zIndex": {
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Zindex",
+            "type": "integer"
+          }
+        },
+        "title": "StyleOverrides",
+        "type": "object"
+      },
+      "Swimlane": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "minLength": 1,
+            "title": "Role",
+            "type": "string"
+          },
+          "task": {
+            "minLength": 1,
+            "title": "Task",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "task"
+        ],
+        "title": "Swimlane",
+        "type": "object"
+      },
+      "SwimlaneBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "lanes": {
+            "items": {
+              "$ref": "#/components/schemas/Swimlane"
+            },
+            "minItems": 1,
+            "title": "Lanes",
+            "type": "array"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "return": {
+            "$ref": "#/components/schemas/SwimlaneReturn",
+            "title": "Return"
+          },
+          "span": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Span",
+            "type": "integer"
+          },
+          "styleOverrides": {
+            "$ref": "#/components/schemas/StyleOverrides",
+            "title": "Styleoverrides"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "const": "swimlane",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "lanes"
+        ],
+        "title": "SwimlaneBlock",
+        "type": "object"
+      },
+      "SwimlaneReturn": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "minimum": 0.0,
+            "title": "From",
+            "type": "integer"
+          },
+          "label": {
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "to": {
+            "minimum": 0.0,
+            "title": "To",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "label"
+        ],
+        "title": "SwimlaneReturn",
+        "type": "object"
+      },
+      "TextBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "span": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Span",
+            "type": "integer"
+          },
+          "styleOverrides": {
+            "$ref": "#/components/schemas/StyleOverrides",
+            "title": "Styleoverrides"
+          },
+          "text": {
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "const": "text",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "text"
+        ],
+        "title": "TextBlock",
+        "type": "object"
+      },
+      "Theme": {
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Accent",
+            "type": "string"
+          },
+          "aspectRatio": {
+            "const": "16:9",
+            "default": "16:9",
+            "title": "Aspectratio",
+            "type": "string"
+          },
+          "customTokens": {
+            "$ref": "#/components/schemas/CustomThemeTokens",
+            "title": "Customtokens"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "enum": [
+                  "swiss",
+                  "magazine",
+                  "minimal",
+                  "pitch-dark",
+                  "academic",
+                  "bento-warm"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "custom",
+                "type": "string"
+              }
+            ],
+            "title": "Family"
+          },
+          "paper": {
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "title": "Paper",
+            "type": "string"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "enum": [
+                  "swiss",
+                  "magazine",
+                  "minimal",
+                  "pitch-dark",
+                  "academic",
+                  "bento-warm"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "custom",
+                "type": "string"
+              }
+            ],
+            "title": "Style"
+          }
+        },
+        "required": [
+          "style",
+          "family",
+          "accent",
+          "paper"
+        ],
+        "title": "Theme",
+        "type": "object"
+      },
+      "Timeline_SpeakerNotes_": {
+        "additionalProperties": false,
+        "properties": {
+          "askTitle": {
+            "title": "Asktitle",
+            "type": "string"
+          },
+          "asks": {
+            "items": {
+              "$ref": "#/components/schemas/Ask"
+            },
+            "title": "Asks",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "",
+            "title": "Kicker",
+            "type": "string"
+          },
+          "layout": {
+            "const": "timeline-action",
+            "title": "Layout",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "fade-up",
+                  "stagger",
+                  "zoom-in",
+                  "slide-left",
+                  "pop-kpi"
+                ],
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MotionConfig"
+              }
+            ],
+            "title": "Motion"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/Phase"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Phases",
+            "type": "array"
+          },
+          "speakerNotes": {
+            "$ref": "#/components/schemas/SpeakerNotes"
+          },
+          "styleOverrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StyleOverrides"
+            },
+            "propertyNames": {
+              "enum": [
+                "title",
+                "subtitle",
+                "kicker",
+                "body"
+              ]
+            },
+            "title": "Styleoverrides",
+            "type": "object"
+          },
+          "subtitle": {
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "speakerNotes",
+          "layout",
+          "phases"
+        ],
+        "title": "Timeline[SpeakerNotes]",
+        "type": "object"
+      },
+      "ValidateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledgeWarnings": {
+            "default": false,
+            "title": "Acknowledgewarnings",
+            "type": "boolean"
+          },
+          "deck": {
+            "$ref": "#/components/schemas/DraftDeckDocument"
+          },
+          "enforceGate": {
+            "default": false,
+            "title": "Enforcegate",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "editor",
+            "enum": [
+              "editor",
+              "exported"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deck"
+        ],
+        "title": "ValidateRequest",
+        "type": "object"
+      },
+      "ValidationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "errorCount": {
+            "minimum": 0.0,
+            "title": "Errorcount",
+            "type": "integer"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "rawLogs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rawlogs",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "warningCount": {
+            "minimum": 0.0,
+            "title": "Warningcount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "errorCount",
+          "warningCount",
+          "issues",
+          "rawLogs"
+        ],
+        "title": "ValidationSummary",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "EngineSecret": {
+        "in": "header",
+        "name": "X-DSH-Internal-Secret",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "DSH PPT Workbench Internal Engine",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/internal/v1/analyze-html": {
+      "post": {
+        "operationId": "analyze_html_internal_v1_analyze_html_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeHtmlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HtmlAnalysis"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Analyze Html"
+      }
+    },
+    "/internal/v1/autofix": {
+      "post": {
+        "operationId": "autofix_internal_v1_autofix_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutofixRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutofixResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Autofix"
+      }
+    },
+    "/internal/v1/build": {
+      "post": {
+        "operationId": "build_internal_v1_build_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "artifact": {
+                      "contentMediaType": "text/html; charset=utf-8",
+                      "format": "binary",
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "$ref": "#/components/schemas/ArtifactMetadata"
+                    }
+                  },
+                  "required": [
+                    "metadata",
+                    "artifact"
+                  ],
+                  "type": "object"
+                },
+                "x-parts": [
+                  {
+                    "contentType": "application/json; charset=utf-8",
+                    "disposition": "inline",
+                    "name": "metadata"
+                  },
+                  {
+                    "contentType": "text/html; charset=utf-8",
+                    "disposition": "attachment",
+                    "filenameEncoding": "RFC5987",
+                    "name": "artifact"
+                  }
+                ]
+              }
+            },
+            "description": "Validation metadata followed by the original artifact bytes"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Build"
+      }
+    },
+    "/internal/v1/gallery": {
+      "get": {
+        "operationId": "gallery_internal_v1_gallery_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gallery"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Gallery"
+      }
+    },
+    "/internal/v1/gallery/{templateId}": {
+      "get": {
+        "operationId": "gallery_deck_internal_v1_gallery__templateId__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "templateId",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_-]{8,64}$",
+              "title": "Templateid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeckDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Gallery Deck"
+      }
+    },
+    "/internal/v1/health": {
+      "get": {
+        "operationId": "health_internal_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Health"
+      }
+    },
+    "/internal/v1/parse-markdown": {
+      "post": {
+        "operationId": "parse_markdown_internal_v1_parse_markdown_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkdownRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkdownResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Parse Markdown"
+      }
+    },
+    "/internal/v1/patch-and-validate": {
+      "post": {
+        "operationId": "patch_internal_v1_patch_and_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Patch"
+      }
+    },
+    "/internal/v1/pptx/analyze": {
+      "post": {
+        "operationId": "analyze_pptx_internal_v1_pptx_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_pptx_internal_v1_pptx_analyze_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzePptxResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Analyze Pptx"
+      }
+    },
+    "/internal/v1/pptx/fill": {
+      "post": {
+        "operationId": "fill_pptx_internal_v1_pptx_fill_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_fill_pptx_internal_v1_pptx_fill_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "artifact": {
+                      "contentMediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                      "format": "binary",
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "$ref": "#/components/schemas/ArtifactMetadata"
+                    }
+                  },
+                  "required": [
+                    "metadata",
+                    "artifact"
+                  ],
+                  "type": "object"
+                },
+                "x-parts": [
+                  {
+                    "contentType": "application/json; charset=utf-8",
+                    "disposition": "inline",
+                    "name": "metadata"
+                  },
+                  {
+                    "contentType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "disposition": "attachment",
+                    "filenameEncoding": "RFC5987",
+                    "name": "artifact"
+                  }
+                ]
+              }
+            },
+            "description": "Validation metadata followed by the original artifact bytes"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Fill Pptx"
+      }
+    },
+    "/internal/v1/validate": {
+      "post": {
+        "operationId": "validate_internal_v1_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid payload or archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine authentication failed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource unavailable"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Payload too large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "File format unsupported"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Quality gate, missing master, or studio script failure"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal engine error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            },
+            "description": "Engine timed out"
+          }
+        },
+        "security": [
+          {
+            "EngineSecret": []
+          }
+        ],
+        "summary": "Validate"
+      }
+    }
+  },
+  "x-startup": {
+    "announcement": {
+      "properties": {
+        "event": {
+          "const": "ready"
+        },
+        "host": {
+          "const": "127.0.0.1"
+        },
+        "pid": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "protocol": {
+          "const": "dsh-ppt-engine.1"
+        }
+      },
+      "required": [
+        "event",
+        "host",
+        "port",
+        "pid",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "healthCheck": {
+      "method": "GET",
+      "path": "/internal/v1/health",
+      "securityScheme": "EngineSecret"
+    },
+    "transport": "stdout-json-line"
+  }
+}

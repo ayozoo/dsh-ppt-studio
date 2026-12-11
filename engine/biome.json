@@ -1,0 +1,11 @@
+{
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": [
+      "**",
+      "!**/.venv",
+      "!**/.tmp"
+    ]
+  }
+}

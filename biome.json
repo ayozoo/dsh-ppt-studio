@@ -1,0 +1,11 @@
+{
+  "files": { "includes": ["**", "!**/dist", "!**/coverage", "!**/docs/m4-evidence", "!web/src/components/liquid-glass"] },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "suspicious": { "noExplicitAny": "error" }
+    }
+  }
+}

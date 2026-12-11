@@ -1,0 +1,55 @@
+M4 WebGL2 context-loss reproduction
+
+Observed locally on 2026-12-10 at approximately 19:45 CST.
+macOS 27.2 (26B123), arm64, Apple M2, ANGLE Metal.
+Playwright 1.65.1, bundled headful Chromium 159.0.8154.6 (revision 1255).
+Node v26.13.0. Hardware fixture uses its own Chromium process and temporary Host workspace.
+Hardware fixture SHA-256: b5501c3a1a21633628d738745fbb71b604c98fe68fee050f3342299b96d22ec8
+
+Reproduce from the repository root with the installed dependencies and engine environment:
+  npm run build
+  PPT_M4_HARDWARE_ONLY=1 node scripts/test-browser.mjs
+
+Expected under architecture v1.1.8 §5.2:
+  First loss: a healthy workbench can remain in webgl2.
+  Second consecutive loss: the workbench switches to css-fallback.
+
+Observed:
+  Two WebGL contexts created by the official runtime were still active before the probe.
+  WEBGL_lose_context produced one real loss event on each of the two disconnected canvases.
+  The workbench still reported webgl2 after both events. The command exited 1.
+  Two control canvases attached to the DOM switched to css-fallback.
+  The explicit ?glass=css control opened the export dialog.
+  Physical presenter/audience placement, synchronization and black-screen controls passed.
+  The fixture closed Chromium and its temporary Host and did not touch the original DSH profile.
+
+Raw command output follows.
+
+HARDWARE GPU {"devices":[{"vendorString":"Google Inc. (Apple)","deviceString":"ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 27.2 (Build 26B123))"}],"renderer":"ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 27.2 (Build 26B123))"}
+HARDWARE displays [{"label":"XG27UCG","availLeft":55,"availTop":30,"availWidth":1865,"availHeight":1050,"isPrimary":true},{"label":"ARZOPA","availLeft":640,"availTop":1110,"availWidth":1600,"availHeight":870,"isPrimary":false}]
+HARDWARE physical presenter/audience windows {"presenterBounds":{"screenX":79,"screenY":70,"outerWidth":1260,"outerHeight":780},"audienceBounds":{"screenX":664,"screenY":1150,"outerWidth":1260,"outerHeight":780}}
+HARDWARE context count around dialog {"before":2,"peak":{"total":3,"active":2},"after":2}
+HARDWARE isolated real-context loss {"lostEvents":[true,true],"disconnected":2,"mode":"webgl2"}
+HARDWARE attached test canvases: two real events switched provider to css-fallback.
+HARDWARE forced CSS fallback opens the real export dialog.
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Real context losses did not reach the fallback provider.
++ actual - expected
+
++ 'webgl2'
+- 'css-fallback'
+
+    at verifyHardware (file:///Users/xuekang.zhang/ZENK/project/dsh-ppt-studio/scripts/test/browser-hardware.mjs:153:12)
+    at async file:///Users/xuekang.zhang/ZENK/project/dsh-ppt-studio/scripts/test-browser.mjs:107:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'webgl2',
+  expected: 'css-fallback',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.0

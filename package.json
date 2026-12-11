@@ -1,0 +1,73 @@
+{
+  "name": "dsh-ppt-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./host/index.js",
+  "exports": {
+    ".": "./host/index.js",
+    "./client": "./dist/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "license": "MIT",
+  "workspaces": [
+    "packages/contracts",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @dsh-ppt-studio/contracts && tsc -p host/tsconfig.build.json && node scripts/build-client.mjs && npm run build --workspace @dsh-ppt-studio/web",
+    "typecheck": "npm run build --workspace @dsh-ppt-studio/contracts && tsc --noEmit -p tsconfig.json && npm run typecheck --workspace @dsh-ppt-studio/web",
+    "lint": "biome lint --error-on-warnings .",
+    "test": "vitest run",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "test:base": "node scripts/verify-base-decks.mjs",
+    "openapi:host": "node scripts/host-openapi.mjs",
+    "check:release": "npm run check:licenses && node scripts/check-release-licenses.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.10",
+    "@types/node": "20.19.27",
+    "esbuild": "0.25.12",
+    "playwright": "1.65.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.1",
+    "vitest": "3.2.6",
+    "zod-to-json-schema": "3.25.2"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "imports": {
+    "#contracts": "./packages/contracts/dist/index.js"
+  },
+  "files": [
+    "dist",
+    "host/index.js",
+    "host/storage",
+    "packages/contracts/dist",
+    "engine/app",
+    "engine/pyproject.toml",
+    "engine/requirements-lock.txt",
+    "engine/openapi-internal.json",
+    "docs/openapi-v1.yaml",
+    "cordis.patch.yml",
+    "icon.svg",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/runtime"
+  ]
+}
